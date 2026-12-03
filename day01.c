@@ -18,7 +18,7 @@ int cmp_nodes(const void *a, const void *b) {
   Node nodeB = *(const Node *)b;
 
   // desceding order
-  return nodeB.count - nodeA.count;
+  return nodeA.count - nodeB.count;
 }
 
 void fill_numbers(FILE *file, int **numbers_ptr, size_t cap,
