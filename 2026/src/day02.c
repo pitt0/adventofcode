@@ -29,15 +29,8 @@ int move(char current, char dest) {
     return -1;
   }
 
-  int movement = 0;
-  if (start < arrive) {
-    movement = arrive - start;
-  } else if (start == arrive) {
-    movement = 6;
-  } else {
-    movement = 6 - start + arrive;
-  }
-  return movement;
+  int q = start < arrive ? 0 : 6;
+  return arrive - start + q;
 }
 
 void advance_pos(char instruction, Waypoint *waypoint) {
@@ -65,7 +58,7 @@ int main() {
       continue;
     advance_pos(instr, &waypoint);
   }
-  printf("Traveled distance: %d", waypoint.position);
+  printf("Traveled distance: %d\n", waypoint.position);
   free(instructions);
   return 0;
 }
