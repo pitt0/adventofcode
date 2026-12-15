@@ -1,6 +1,7 @@
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 #include "utils.h"
 
@@ -37,20 +38,41 @@ void advance_pos(char instruction, Waypoint *waypoint) {
   waypoint->position += movement;
 }
 
+void count_instructions(char *instructions, int *counted) {
+  for (const char *p = instructions; *p != '\0'; p++) {
+    if (*p >= 'a' && *p <= 'z')
+      counted[*p - 'a']++;
+  }
+}
+
+void part2(char *instructions) {
+  int counted[26] = {0};
+  count_instructions(instructions, counted);
+
+  int cumul = 0;
+
+  for (int i = 0; i > -INSTRUCTION_NUM; i--) {
+    int access = i >= 0 ? i : INSTRUCTION_NUM + i;
+    char instr = INSTRUCTION_SET[access];
+    int count = counted[instr - 'a'];
+    memset(instructions + cumul, instr, count);
+    cumul += count;
+  }
+}
+
 int main() {
-  char *instructions = read_file("../inputs/2026/day02.txt", NULL);
+  char *instructions = read_file("./inputs/day02.txt", NULL);
   if (!instructions) {
     return 1;
   }
+  part2(instructions);
 
   Waypoint waypoint = (Waypoint){.instruction = 'r', .position = 0};
 
-  char instr;
-  size_t count = 0;
-  while ((instr = instructions[count++]) != '\0') {
-    if (isspace((unsigned char)instr))
+  for (const char *p = instructions; *p != '\0'; p++) {
+    if (isspace((unsigned char)*p))
       continue;
-    advance_pos(instr, &waypoint);
+    advance_pos(*p, &waypoint);
   }
   printf("Traveled distance: %d\n", waypoint.position);
   free(instructions);
