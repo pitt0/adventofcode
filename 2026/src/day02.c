@@ -19,15 +19,12 @@ int instr_pos(char instruction) {
     }
   }
   fprintf(stderr, "Unknown instruction: %c", instruction);
-  return -1;
+  exit(EXIT_FAILURE);
 }
 
 int move(char current, char dest) {
   int start = instr_pos(current);
   int arrive = instr_pos(dest);
-  if (start < 0 || arrive < 0) {
-    return -1;
-  }
 
   int q = start < arrive ? 0 : 6;
   return arrive - start + q;
@@ -35,9 +32,6 @@ int move(char current, char dest) {
 
 void advance_pos(char instruction, Waypoint *waypoint) {
   int movement = move(waypoint->instruction, instruction);
-  if (movement < 0) {
-    exit(EXIT_FAILURE);
-  }
 
   waypoint->instruction = instruction;
   waypoint->position += movement;
