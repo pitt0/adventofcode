@@ -1,0 +1,12 @@
+# Puzzle inputs & secrets
+inputs/
+.env
+
+# Rust (2023)
+target/
+
+# C (2026)
+*.o
+*.out
+*.exe
+build/
