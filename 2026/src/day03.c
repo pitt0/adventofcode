@@ -1,14 +1,13 @@
 #include "utils.h"
 #include <stdio.h>
+#include <stdlib.h>
 
 #define TREE '#'
 
-int is_square(char *input, const int curr, const int n_offset,
-              const int m_offset) {
-  return input[curr] == input[curr + n_offset] &&
-         input[curr] == input[curr + m_offset] &&
-         input[curr] == input[curr + m_offset + n_offset] &&
-         input[curr] == TREE;
+int is_square(const char *input, int curr, int n_offset, int m_offset) {
+  const char *p = input + curr;
+  return p[0] == TREE && p[m_offset] == TREE && p[n_offset] == TREE &&
+         p[n_offset + m_offset] == TREE;
 }
 
 int main() {
@@ -18,15 +17,19 @@ int main() {
     N++;
   }
 
-  unsigned int count = 0;
+  unsigned int count = 0, y_offset;
+  size_t vert_pad;
 
-  for (size_t offset = 1; offset < N; offset++) {
-    for (size_t pad = 0; pad < N - offset; pad++) {
-      for (size_t i = 0; i < N - offset; i++) {
-        count += is_square(input, i + pad * (N + 1), offset, (N + 1) * offset);
+  for (size_t i = 0; i < N - 1; i++) {
+    for (size_t x_offset = 1; i + x_offset < N; x_offset++) {
+      y_offset = (N + 1) * x_offset;
+      for (size_t pad = 0; pad < N - x_offset; pad++) {
+        vert_pad = pad * (N + 1);
+        count += is_square(input, i + vert_pad, x_offset, y_offset);
       }
     }
   }
 
   printf("There are %u tree spots\n", count);
+  free(input);
 }
